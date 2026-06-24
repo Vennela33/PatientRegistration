@@ -1,90 +1,277 @@
-.success-page {
-  min-height: 100vh;
+.success-page{
+min-height:100vh;
 
-  display: flex;
-flex-direction: column;
-  align-items: center;
+display:flex;
 
-  justify-content: center;
+flex-direction:column;
 
-  background: #f5f7fa;
+justify-content:center;
 
-  padding: 24px;
-}
-.header {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 0px;
-  margin-left: -400px;
-}
-.logo-text {
-  font-size: 20px !important;
-  font-weight: 200 !important;
-  color: #1f6743;
-}
-.subtext{
-    font-size: 14px !important;
-    color: #277661;
-}
-.success-card {
-  max-width: 600px;
+align-items:center;
 
-  width: 100%;
+background:#f7f8fa;
 
-  padding: 48px !important;
-
-  border-radius: 20px !important;
-
-  text-align: center;
-
-  box-shadow: none !important;
-
-  border: 1px solid #e5e7eb;
-
-  h4 {
-    margin-bottom: 14px;
-  }
-
-  p {
-    color: #6b7280;
-    margin-bottom: 28px;
-  }
+padding:40px;
 }
 
-.id-box {
-  width: fit-content;
+/* Logo */
 
-  margin: 24px auto;
+.top-logo{
+display:flex;
 
-  padding: 18px 28px;
+align-items:center;
 
-  background: #eef6f5;
+gap:12px;
 
-  color: #007f6e;
-
-  font-size: 22px;
-
-  font-weight: 700;
-
-  border-radius: 10px;
-
-  border: 1px solid #d1fae5;
+margin-bottom:6px;
 }
 
-.success-card button {
-  background: #005f52;
+.logo{
+width:52px;
 
-  padding: 14px 32px;
+height:52px;
 
-  border-radius: 8px;
+object-fit:contain;
+}
 
-  text-transform: none;
+.logo-title{
+font-size:22px !important;
 
-  font-weight: 600;
+font-weight:700 !important;
 
-  &:hover {
-    background: #007f6e;
-  }
+color:#00695c;
+}
+
+.logo-sub{
+font-size:12px !important;
+
+color:#6b7280;
+}
+
+/* CARD */
+
+.success-card{
+
+width:430px;
+height:556px;
+
+padding:22px !important;
+
+border-radius:18px !important;
+
+display:flex;
+
+flex-direction:column;
+
+align-items:center;
+
+box-shadow:
+0 2px 12px
+rgba(0,0,0,.08)
+!important;
+}
+
+.success-icon{
+
+font-size:50px !important;
+
+color:#00695c;
+
+margin-bottom:1px;
+}
+
+.heading{
+
+font-size:18px !important;
+
+font-weight:700 !important;
+
+text-align:center;
+
+line-height:1.3;
+
+color:#111827;
+
+margin-bottom:1px !important;
+}
+
+.desc{
+
+font-size:12px !important;
+
+line-height:1.5;
+
+color:#6b7280;
+
+max-width:280px;
+
+text-align:center;
+
+margin-bottom:12px !important;
+}
+
+/* ID */
+
+.id-section{
+margin-left: 50px;
+width:100%;
+
+margin-bottom:10px;
+}
+
+.id-label{
+font-size:12px !important;
+
+font-weight:600 !important;
+
+margin-bottom:10px !important;
+}
+
+.id-box{
+width:300px;
+height:55px;
+display:flex;
+
+align-items:center;
+
+justify-content:space-between;
+
+padding:12px 14px;
+
+border:1px solid #e5e7eb;
+
+border-radius:10px;
+}
+
+.pat{
+
+font-size:12px !important;
+
+font-weight:700 !important;
+
+color:#111827;
+}
+
+.id{
+
+font-size:15px !important;
+
+letter-spacing:8px;
+
+font-weight:700 !important;
+
+color:#00695c;
+}
+
+/* EMAIL */
+
+.mail{
+display:flex;
+flex-direction:column;
+
+align-items:center;
+
+gap:6px;
+
+margin-bottom:20px;
+}
+
+/* normal text */
+.mail-label{
+font-size:13px !important;
+
+color:#9ca3af !important;
+
+font-weight:400 !important;
+}
+
+/* email */
+.mail-text{
+font-size:14px !important;
+
+font-weight:700 !important;
+
+color:#111827 !important;
+
+line-height:1.4 !important;
+}
+
+/* NOTE */
+
+.note{
+
+width:100%;
+
+background:#fafafa;
+
+border:1px solid #e5e7eb;
+
+padding:16px;
+
+border-radius:10px;
+
+margin-bottom:15px;
+}
+
+.note-title{
+
+font-size:11px !important;
+
+font-weight:700 !important;
+
+margin-bottom:8px !important;
+}
+
+.note-text{
+
+font-size:12px !important;
+
+line-height:1.6;
+
+color:#6b7280;
+}
+
+/* BUTTONS */
+
+.actions{
+
+display:flex;
+
+gap:14px;
+
+width:100%;
+}
+
+.profile{
+
+flex:1;
+
+background:#eef6f5 !important;
+
+color:#00695c !important;
+
+height:48px;
+
+text-transform:none !important;
+
+font-weight:700 !important;
+}
+
+.dashboard{
+
+flex:1;
+
+background:#00695c !important;
+
+color:white !important;
+
+height:48px;
+
+text-transform:none !important;
+
+font-weight:700 !important;
+}
+
+.dashboard:hover{
+background:#00796b !important;
 }

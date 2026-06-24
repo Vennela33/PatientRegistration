@@ -1,200 +1,257 @@
-import { useNavigate } from "react-router-dom";
-import { useForm } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
-import { FiUser, FiPhone, FiMail, FiCalendar, FiDroplet, FiMapPin, FiHeadphones } from "react-icons/fi";
+import React from "react";
+import {Box,Typography,Paper,TextField,Button,MenuItem,InputLabel,InputAdornment}from "@mui/material";
+import {Formik,Form}from "formik";
+import {useNavigate}from "react-router-dom";
+import {FiUser,FiPhone,FiMail,FiCalendar,FiDroplet,FiMapPin,FiHeadphones}from "react-icons/fi";
 import { useFormContext } from "../../Context/FormContext";
-import Input from "../../components/FormInput/FormInput";
-import Select from "../../components/Select/Select";
-import Button from "../../components/Button/Button";
-import { personalInfoSchema } from "../../validation/patientValidation";
-import Sidebar from "../../components/Sidebar/Sidebar";
+import { personalInfoSchema }from "../../validation/patientValidation";
 import "./Registration.scss";
-import MainLayout from "../../Layout/MainLayout";
 
-
-const genderOptions = [
-  { value: "male", label: "Male" },
-  { value: "female", label: "Female" },
-  { value: "non-binary", label: "Non-binary" },
-  { value: "prefer-not-to-say", label: "Prefer not to say" },
+const genders = [
+  "Male",
+  "Female",
+  "Non-binary",
+  "Prefer not to say"
 ];
 
-const bloodGroupOptions = [
-  { value: "O+", label: "O+" },
-  { value: "A+", label: "A+" },
-  { value: "B+", label: "B+" },
-  { value: "AB+", label: "AB+" },
-  { value: "O-", label: "O-" },
-  { value: "A-", label: "A-" },
-  { value: "B-", label: "B-" },
-  { value: "AB-", label: "AB-" },
-  { value: "dont-know", label: "Don't Know" },
+const blood = [
+  "O+", "A+", "B+", "AB+",
+  "O-", "A-", "B-", "AB-"
 ];
 
-const stateOptions = [
-  { value: "andhra-pradesh", label: "Andhra Pradesh" },
-  { value: "arunachal-pradesh", label: "Arunachal Pradesh" },
-  { value: "assam", label: "Assam" },
-  { value: "bihar", label: "Bihar" },
-  { value: "chhattisgarh", label: "Chhattisgarh" },
-  { value: "delhi", label: "Delhi" },
-  { value: "goa", label: "Goa" },
-  { value: "gujarat", label: "Gujarat" },
-  { value: "haryana", label: "Haryana" },
-  { value: "himachal-pradesh", label: "Himachal Pradesh" },
-  { value: "jharkhand", label: "Jharkhand" },
-  { value: "karnataka", label: "Karnataka" },
-  { value: "kerala", label: "Kerala" },
-  { value: "madhya-pradesh", label: "Madhya Pradesh" },
-  { value: "maharashtra", label: "Maharashtra" },
-  { value: "odisha", label: "Odisha" },
-  { value: "punjab", label: "Punjab" },
-  { value: "rajasthan", label: "Rajasthan" },
-  { value: "tamil-nadu", label: "Tamil Nadu" },
-  { value: "telangana", label: "Telangana" },
-  { value: "uttar-pradesh", label: "Uttar Pradesh" },
-  { value: "uttarakhand", label: "Uttarakhand" },
-  { value: "west-bengal", label: "West Bengal" },
-  { value: "other", label: "Other" },
+const states = [
+  "Andhra Pradesh",
+  "Telangana",
+  "Karnataka",
+  "Tamil Nadu",
+  "Kerala",
+  "Maharashtra"
 ];
 
 function PersonalInfo() {
-  const navigate = useNavigate();
-  const { formData, updateFormData, nextStep } = useFormContext();
+  const navigate =useNavigate();
+  const {formData,updateFormData,nextStep}=useFormContext();
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isValid },
-  } = useForm({
-    resolver: yupResolver(personalInfoSchema),
-    defaultValues: formData.personalInfo,
-    mode: "onChange",
-  });
-
-  const onSubmit = (data) => {
-    updateFormData("personalInfo", data);
+  const submit = (values) => {
+    updateFormData("personalInfo",values);
     nextStep();
-    navigate("/additional-info");
+    navigate("/additionalinfo");
   };
 
   return (
-    
-    <div className="page-personal fade-in">
-    <div className="page-container">
-      <div className="personal-header">
-        <div className="header-left">
-          <h2>Personal Information</h2>
-          <p>Add your basic information to complete your profile and personalize your healthcare journey.</p>
-        </div>
-        <div className="support-badge">
-          <FiHeadphones className="support-icon" />
-          <div className="support-text">
-            <span className="support-label">Need Help?</span>
-            <a href="#" className="support-link">Contact Support</a>
-          </div>
-        </div>
-      </div>
+    <Box className="personal-page">
+      <Box className="personal-header">
+        <Box>
+          <Typography className="title">Personal Information</Typography>
+          <Typography className="subtitle">
+            Add your basic information to complete your profile and personalize your healthcare journey.
+          </Typography>
+        </Box>
+        <Box className="support">
+          <FiHeadphones size={22} />
+          <Box>
+            <Typography className="help">Need Help?</Typography>
+            <Typography className="contact">Contact Support</Typography>
+          </Box>
+        </Box>
+      </Box>
+      <Formik
+        initialValues={{
+          fullName:formData?.personalInfo?.fullName || "",
+          dateOfBirth:formData?.personalInfo?.dateOfBirth || "",
+          phone:formData?.personalInfo?.phone || "",
+          email:formData?.personalInfo?.email || "",
+          gender: formData?.personalInfo?.gender || "",
+          bloodGroup:formData?.personalInfo?.bloodGroup || "",
+          state:formData?.personalInfo?.state || "",
+          city:formData?.personalInfo?.city || "",
+        }}
+        validationSchema={personalInfoSchema}
+        onSubmit={submit}
+      >
+        {({
+          values,
+          handleChange,
+          errors,
+          touched,
+          isValid
+        }) => (
+          <Form>
+            <Box className="grid">
+              <Box sx={{ display: "flex", flexDirection: "column" }}>
+                <InputLabel required>Full Name</InputLabel>
+                <TextField
+                  fullWidth
+                  name="fullName"
+                  value={values.fullName}
+                  onChange={handleChange}
+                  error={
+                    touched.fullName &&
+                    Boolean(errors.fullName)
+                  }
+                  helperText={
+                    touched.fullName &&
+                    errors.fullName
+                  }
+                  InputProps={{
+                    startAdornment:
+                      <InputAdornment position="start">
+                        <FiUser />
+                      </InputAdornment>
+                  }}
+                />
+              </Box>
+              <Box sx={{ display: "flex", flexDirection: "column" }}>
+                <InputLabel required>Date of Birth</InputLabel>
+                <TextField
+                  fullWidth
+                  type="date"
+                  name="dateOfBirth"
+                  InputLabelProps={{shrink: true}}
+                  value={values.dateOfBirth}
+                  onChange={handleChange}
+                  InputProps={{
+                    startAdornment:
+                      <InputAdornment position="start">
+                        <FiCalendar />
+                      </InputAdornment>
+                  }}
+                />
+              </Box>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="personal-form">
-        <div className="form-grid">
-          <Input
-            label="Full Name"
-            name="fullName"
-            placeholder="Enter your full name"
-            required
-            icon={FiUser}
-            error={errors.fullName?.message}
-            {...register("fullName")}
-          />
+              <Box sx={{ display: "flex", flexDirection: "column" }}>
+                <InputLabel required>Phone Number</InputLabel>
+                <TextField
+                  fullWidth
+                  name="phone"
+                  value={values.phone}
+                  onChange={handleChange}
+                  InputProps={{
+                    startAdornment:
+                      <InputAdornment position="start">
+                        <FiPhone />
+                      </InputAdornment>
+                  }}
+                />
+              </Box>
 
-          <Input
-            label="Date of Birth"
-            name="dateOfBirth"
-            type="date"
-            required
-            icon={FiCalendar}
-            rightIcon={FiCalendar}
-            error={errors.dateOfBirth?.message}
-            {...register("dateOfBirth")}
-          />
 
-          <Input
-            label="Phone Number"
-            name="phone"
-            type="tel"
-            placeholder="+91 9876 543 210"
-            icon={FiPhone}
-            error={errors.phone?.message}
-            {...register("phone")}
-          />
+              <Box sx={{ display: "flex", flexDirection: "column" }}>
+                <InputLabel required>Email</InputLabel>
+                <TextField
+                  fullWidth
+                  name="email"
+                  value={values.email}
+                  onChange={handleChange}
+                  InputProps={{
+                    startAdornment:
+                      <InputAdornment position="start">
+                        <FiMail />
+                      </InputAdornment>
+                  }}
+                />
+              </Box>
 
-          <Input
-            label="Email Address"
-            name="email"
-            type="email"
-            placeholder="Enter your email (optional)"
-            icon={FiMail}
-            error={errors.email?.message}
-            {...register("email")}
-          />
+              <Box sx={{ display: "flex", flexDirection: "column" }}>
+                <InputLabel required>Gender</InputLabel>
+                <TextField
+                  select
+                  fullWidth
+                  name="gender"
+                  value={values.gender}
+                  onChange={handleChange}
+                  InputProps={{
+                    startAdornment:
+                      <InputAdornment position="start">
+                        <FiUser />
+                      </InputAdornment>
+                  }}
+                >
+                  {
+                    genders.map((item) => (
+                        <MenuItem key={item}value={item}> {item}</MenuItem>
+                      ))
+                  }
 
-          <Select
-            label="Gender"
-            name="gender"
-            required
-            options={genderOptions}
-            placeholder="Select your gender"
-            icon={FiUser}
-            error={errors.gender?.message}
-            {...register("gender")}
-          />
+                </TextField>
+              </Box>
 
-          <Select
-            label="Blood Group"
-            name="bloodGroup"
-            required
-            options={bloodGroupOptions}
-            placeholder="Select your blood group"
-            icon={FiDroplet}
-            error={errors.bloodGroup?.message}
-            {...register("bloodGroup")}
-          />
+              <Box sx={{ display: "flex", flexDirection: "column" }}>
+                <InputLabel required>Blood Group</InputLabel>
+                <TextField
+                  select
+                  fullWidth
+                  name="bloodGroup"
+                  value={values.bloodGroup}
+                  onChange={handleChange}
+                  InputProps={{
+                    startAdornment:
+                      <InputAdornment position="start">
+                        <FiDroplet />
+                      </InputAdornment>
+                  }}
+                >
+                  {
+                    blood.map((item) => (
+                        <MenuItem key={item}value={item}>{item}</MenuItem>
+                      ))
+                  }
+                </TextField>
+              </Box>
 
-          <Select
-            label="State"
-            name="state"
-            required
-            options={stateOptions}
-            placeholder="Select state"
-            icon={FiMapPin}
-            error={errors.state?.message}
-            {...register("state")}
-          />
+              <Box sx={{ display: "flex", flexDirection: "column" }}>
+                <InputLabel required>State</InputLabel>
+                <TextField
+                  select
+                  fullWidth
+                  name="state"
+                  value={values.state}
+                  onChange={handleChange}
+                  InputProps={{
+                    startAdornment:
+                      <InputAdornment position="start">
+                        <FiMapPin />
+                      </InputAdornment>
+                  }}
+                >
+                  {
+                    states.map((item) => (
+                        <MenuItem key={item}value={item}>{item}</MenuItem>
+                      ))
+                  }
+                </TextField>
+              </Box>
 
-          <Input
-            label="City"
-            name="city"
-            placeholder="Enter your city"
-            required
-            icon={FiMapPin}
-            error={errors.city?.message}
-            {...register("city")}
-          />
-        </div>
-
-        <div className="required-fields-banner">
-          <span className="banner-asterisk">*</span> These fields are required!
-        </div>
-
-        <div className="personal-actions">
-          <Button type="submit" size="lg" disabled={!isValid} className="action-next-btn">
-            Add Additional Information
-          </Button>
-        </div>
-      </form>
-      </div>
-    </div>
+              <Box sx={{ display: "flex", flexDirection: "column" }}>
+                <InputLabel required>Current City</InputLabel>
+                <TextField
+                  fullWidth
+                  name="city"
+                  value={values.city}
+                  onChange={handleChange}
+                  InputProps={{
+                    startAdornment:
+                      <InputAdornment position="start">
+                        <FiMapPin />
+                      </InputAdornment>
+                  }}
+                />
+              </Box>
+            </Box>
+            <Box className="required">* These fields are required</Box>
+            <Box className="actions">
+              <Button
+                type="submit"
+                variant="contained"
+                disabled={!isValid}
+              >
+                Add Additional Information
+              </Button>
+            </Box>
+          </Form>
+        )}
+      </Formik>
+    </Box>
   );
 }
 

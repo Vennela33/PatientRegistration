@@ -95,7 +95,6 @@ function AdditionalInfo() {
 
       <Paper className="additional-form">
 
-        {/* HEADER */}
         <Box className="additional-header">
           <Box>
             <Typography variant="h5" className="additional-header-title">
@@ -119,7 +118,6 @@ function AdditionalInfo() {
           </Box>
         </Box>
 
-        {/* FORMIK START (INSIDE RETURN) */}
         <Formik
           initialValues={initialValues}
           validationSchema={additionalInfoSchema}
@@ -127,7 +125,7 @@ function AdditionalInfo() {
           onSubmit={(values) => {
             updateFormData("additionalInfo", values);
             nextStep();
-            navigate("/medical-history");
+            navigate("/medicalhistory");
           }}
         >
           {({ values,errors,touched, handleChange }) => (
@@ -139,76 +137,66 @@ function AdditionalInfo() {
                     top:'104px',
                 }}>
 
-                {/* HEIGHT */}
                 <Grid item xs={12} md={6} className="add-input-group">
-<Box className="unit-field">
-  <InputLabel className="add-input-label">Height</InputLabel>
+                  <Box className="unit-field">
+                    <InputLabel className="add-input-label">Height</InputLabel>
+                    <Box className="unit-box">
+                      <TextField
+                      type="number"
+                      name="height"
+                      value={values.height}
+                      onChange={handleChange}
+                      placeholder="Enter height"
+                      className="number-part"
+                      error={touched.height && Boolean(errors.height)}
+                      helperText={touched.height && errors.height}
+                      />
 
-  <Box className="unit-box">
+                      <Select
+                      name="heightUnit"
+                      value={values.heightUnit}
+                      onChange={handleChange}
+                      className="unit-part"
+                      >
+                        <MenuItem value="cm">cm</MenuItem>
+                        <MenuItem value="ft">ft</MenuItem>
+                      </Select>
+                    </Box>
+                  </Box>
+                </Grid>
 
-    <TextField
-      type="number"
-      name="height"
-      value={values.height}
-      onChange={handleChange}
-      placeholder="Enter height"
-      className="number-part"
-      error={touched.height && Boolean(errors.height)}
-  helperText={touched.height && errors.height}
-    />
-
-    <Select
-      name="heightUnit"
-      value={values.heightUnit}
-      onChange={handleChange}
-      className="unit-part"
-    >
-      <MenuItem value="cm">cm</MenuItem>
-      <MenuItem value="ft">ft</MenuItem>
-    </Select>
-
-  </Box>
-</Box>
-</Grid>
-
-                {/* WEIGHT */}
                 <Grid item xs={12} md={6} className="add-input-group">
-<Box className="unit-field">
-  <InputLabel className="add-input-label">Weight</InputLabel>
+                  <Box className="unit-field">
+                    <InputLabel className="add-input-label">Weight</InputLabel>
+                    <Box className="unit-box">
+                      <TextField
+                      type="number"
+                      name="weight"
+                      value={values.weight}
+                      onChange={handleChange}
+                      placeholder="Enter weight"
+                      className="number-part"
+                      error={touched.weight && Boolean(errors.weight)}
+                      helperText={touched.weight && errors.weight}
+                      />
 
-  <Box className="unit-box">
-
-    <TextField
-      type="number"
-      name="weight"
-      value={values.weight}
-      onChange={handleChange}
-      placeholder="Enter weight"
-      className="number-part"
-      error={touched.weight && Boolean(errors.weight)}
-      helperText={touched.weight && errors.weight}
-    />
-
-    <Select
-      name="weightUnit"
-      value={values.weightUnit}
-      onChange={handleChange}
-      className="unit-part"
-    >
-      <MenuItem value="kg">kg</MenuItem>
-      <MenuItem value="lb">lb</MenuItem>
-    </Select>
-
-  </Box>
-</Box>
-</Grid>     
+                      <Select
+                      name="weightUnit"
+                      value={values.weightUnit}
+                      onChange={handleChange}
+                      className="unit-part"
+                      >
+                        <MenuItem value="kg">kg</MenuItem>
+                        <MenuItem value="lb">lb</MenuItem>
+                      </Select>
+                    </Box>
+                  </Box>
+                </Grid>     
           
-
-                {/* BLOOD PRESSURE */}
                 <Grid item xs={12} md={6} className="add-input-group">
-                    <InputLabel className="add-input-label">Blood Pressure</InputLabel>
+                  <InputLabel className="add-input-label">Blood Pressure</InputLabel>
                   <TextField
-                  className="add-input-field"
+                    className="add-input-field"
                     fullWidth
                     name="bloodPressure"
                     value={values.bloodPressure}
@@ -218,7 +206,6 @@ function AdditionalInfo() {
                   />
                 </Grid>
 
-                {/* BLOOD SUGAR */}
                 <Grid item xs={12} md={6} className="add-input-group">
                     <InputLabel className="add-input-label">Blood Sugar</InputLabel>
                   <TextField
@@ -232,11 +219,10 @@ function AdditionalInfo() {
                   />
                 </Grid>
 
-                {/* SELECT - ACTIVITY */}
                 <Grid item xs={12} md={6} className="add-input-group">
-                    <InputLabel className="add-input-label">Physical Activity</InputLabel>  
+                  <InputLabel className="add-input-label">Physical Activity</InputLabel>  
                   <TextField
-                  className="add-input-field"
+                    className="add-input-field"
                     select
                     fullWidth
                     name="physicalActivityLevel"
@@ -253,9 +239,8 @@ function AdditionalInfo() {
                   </TextField>
                 </Grid>
 
-                {/* DIET */}
                 <Grid item xs={12} md={6} className="add-input-group">
-                    <InputLabel className="add-input-label">Dietary Preference</InputLabel>
+                  <InputLabel className="add-input-label">Dietary Preference</InputLabel>
                   <TextField
                   className="add-input-field"
                     select
@@ -274,7 +259,6 @@ function AdditionalInfo() {
                   </TextField>
                 </Grid>
 
-                {/* SMOKING */}
                 <Grid item xs={12} md={6} className="add-input-group">
                     <InputLabel className="add-input-label">Smoking Status</InputLabel>
                   <TextField
@@ -295,7 +279,6 @@ function AdditionalInfo() {
                   </TextField>
                 </Grid>
 
-                {/* ALCOHOL */}
                 <Grid item xs={12} md={6} className="add-input-group">
                   <InputLabel className="add-input-label">Alcohol Consumption</InputLabel>
                   <Box className="select-wrapper">
@@ -318,9 +301,8 @@ function AdditionalInfo() {
                     </Box>
                 </Grid>
 
-                {/* RELATION */}
                 <Grid item xs={12} md={6} className="add-input-group">
-                  <InputLabel className="add-input-label">Emergency Relation</InputLabel>
+                  <InputLabel required className="add-input-label">Emergency Relation</InputLabel>
                   <Box className="select-wrapper">
                   <TextField
                   className="add-input-field"
@@ -341,9 +323,8 @@ function AdditionalInfo() {
                     </Box>
                 </Grid>
 
-                {/* EMERGENCY PHONE */}
                 <Grid item xs={12} md={6} className="add-input-group">
-                    <InputLabel className="add-input-label">Emergency Contact</InputLabel>
+                    <InputLabel required className="add-input-label">Emergency Contact</InputLabel>
                   <TextField
                   className="add-input-field"
                     fullWidth
@@ -364,11 +345,10 @@ function AdditionalInfo() {
 
               </Grid>
 
-              {/* ACTIONS */}
               <Box display="flex" justifyContent="space-between" mt={3} className="additional-actions">
                 <Button className="add-skip" onClick={() => {
                   nextStep();
-                  navigate("/medical-history");
+                  navigate("/review");
                 }}>
                   Skip
                 </Button>
