@@ -25,7 +25,7 @@ const initialValues = {
 function MedicalHistory() {
     const navigate =useNavigate();
     const [step,setStep] =useState(3);
-    const {updateFormData,prevStep,nextStep} =useFormContext();
+    const {updateFormData,prevStep,nextStep,} =useFormContext();
     const submit = (values) => {
         updateFormData("medicalHistory",values);
         nextStep();
@@ -67,7 +67,7 @@ function MedicalHistory() {
                                 <TextField
                                     className="medical-input-field"
                                     multiline
-                                    rows={4}
+                                    rows={2}
                                     fullWidth
                                     name="allergies"
                                     placeholder="List allergies"
@@ -87,7 +87,7 @@ function MedicalHistory() {
                                 <TextField
                                     className="medical-input-field"
                                     multiline
-                                    rows={4}
+                                    rows={2}
                                     fullWidth
                                     name="currentMedications"
                                     value={values.currentMedications}
@@ -101,7 +101,7 @@ function MedicalHistory() {
                                 <TextField
                                     className="medicalinput-field"
                                     multiline
-                                    rows={4}
+                                    rows={2}
                                     fullWidth
                                     name="existingConditions"
                                     value={values.existingConditions}
@@ -112,7 +112,7 @@ function MedicalHistory() {
                                 <TextField
                                     className="medical-input-field"
                                     multiline
-                                    rows={4}
+                                    rows={2}
                                     fullWidth
                                     name="pastSurgeries"
                                     value={values.pastSurgeries}

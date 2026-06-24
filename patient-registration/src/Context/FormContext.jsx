@@ -45,17 +45,17 @@ const initialState = {
 // 6-step flow matching the screenshot exactly
 export const steps = [
   { id: "personalInfo", label: "Personal Details", path: "/", percentage: 15, time: "2-3 Minutes" },
-  { id: "additionalInfo", label: "Additional Information", path: "/additional-info", percentage: 35, time: "2-3 Minutes" },
-  { id: "medicalHistory", label: "Medical History", path: "/medical-history", percentage: 48, time: "2-3 Minutes" },
+  { id: "additionalInfo", label: "Additional Information", path: "/additionalinfo", percentage: 35, time: "2-3 Minutes" },
+  { id: "medicalHistory", label: "Medical History", path: "/medicalhistory", percentage: 48, time: "2-3 Minutes" },
   { id: "insurance", label: "Insurance Information", path: "/insurance", percentage: 60, time: "2-3 Minutes" },
-  { id: "healthRecords", label: "Health Records", path: "/health-records", percentage: 75, time: "2-3 Minutes" }, // Match 75% & 2-3 Mins
+  { id: "healthRecords", label: "Health Records", path: "/healthrecords", percentage: 75, time: "2-3 Minutes" }, // Match 75% & 2-3 Mins
   { id: "review", label: "Review & Complete", path: "/review", percentage: 90, time: "2-3 Minutes" }, // Adjusted to 90% and 2-3 mins
 ];
 
 export function FormProvider({ children }) {
   const [formData, setFormData] = useState(initialState);
-  const [currentStep, setCurrentStep] = useState(5); // Default to Step 6 (Review) for layout inspection
-
+  const [currentStep, setCurrentStep] = useState(0); // Default to Step 6 (Review) for layout inspection
+const [completedSteps, setCompletedSteps] = useState({});
   const updateFormData = useCallback((section, data) => {
     setFormData((prev) => ({
       ...prev,
@@ -64,21 +64,49 @@ export function FormProvider({ children }) {
   }, []);
 
   const nextStep = useCallback(() => {
-    setCurrentStep((prev) => Math.min(prev + 1, steps.length - 1));
-  }, []);
+
+setCurrentStep((prev) => {
+
+setCompletedSteps((old) => ({
+...old,
+[steps[prev].path]: true
+}));
+
+return prev + 1;
+
+});
+
+}, []);
+
+
 
   const prevStep = useCallback(() => {
     setCurrentStep((prev) => Math.max(prev - 1, 0));
   }, []);
 
   const goToStep = useCallback((step) => {
-    setCurrentStep(step);
-  }, []);
+
+setCompletedSteps((prev) => {
+
+const updated = { ...prev };
+
+for (let i = 0; i < step; i++) {
+updated[steps[i].path] = true;
+}
+
+return updated;
+
+});
+
+setCurrentStep(step);
+
+}, []);
 
   const resetForm = useCallback(() => {
-    setFormData(initialState);
-    setCurrentStep(0);
-  }, []);
+  setFormData(initialState);
+  setCurrentStep(0);
+  setCompletedSteps({});
+}, []);
 
   const value = {
     formData,
@@ -88,6 +116,7 @@ export function FormProvider({ children }) {
     prevStep,
     goToStep,
     resetForm,
+    completedSteps
   };
 
   return <FormContext.Provider value={value}>{children}</FormContext.Provider>;

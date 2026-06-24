@@ -128,7 +128,7 @@ function HealthRecords() {
               )
               }
               <Box className="buttons">
-                <Button className="skip" onClick={()=>navigate("/review")}>Skip for now</Button>
+                <Button className="skip" onClick={()=>{nextStep(),navigate("/review")}}>Skip for now</Button>
                 <Box>
                   <Button onClick={()=>navigate("/insurance")}>Go Back</Button>
                   <Button variant="contained"type="submit"className="next">Create Unique ID</Button>

@@ -26,7 +26,7 @@ function Review() {
     const navigate = useNavigate();
     const [show, setShow] = useState(false);
     const [show2, setShow2] = useState(false);
-    const {updateFormData,prevStep,nextStep} =useFormContext();
+    const {updateFormData,prevStep,nextStep,} =useFormContext();
     const [suggestions, setSuggestions] = useState(
         Array.from({ length: 7 }, generateId)
     );
@@ -243,7 +243,7 @@ function Review() {
                                 </Box>
 
                                 <Box className="footer">
-                                    <Button onClick={()=>navigate("/healthrecords")}>Go Back</Button>
+                                    <Button onClick={()=>{prevStep(),navigate("/healthrecords")}}>Go Back</Button>
                                     <Button variant="contained"type="submit">Create Profile</Button>
                                 </Box>
                             </Form>

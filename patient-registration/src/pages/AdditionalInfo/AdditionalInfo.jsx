@@ -158,6 +158,7 @@ function AdditionalInfo() {
                       onChange={handleChange}
                       className="unit-part"
                       >
+                          <MenuItem value="">Select Unit</MenuItem>
                         <MenuItem value="cm">cm</MenuItem>
                         <MenuItem value="ft">ft</MenuItem>
                       </Select>
@@ -186,6 +187,7 @@ function AdditionalInfo() {
                       onChange={handleChange}
                       className="unit-part"
                       >
+                          <MenuItem value="">Select Unit</MenuItem>
                         <MenuItem value="kg">kg</MenuItem>
                         <MenuItem value="lb">lb</MenuItem>
                       </Select>

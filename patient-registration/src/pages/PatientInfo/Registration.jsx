@@ -30,7 +30,7 @@ const states = [
 
 function PersonalInfo() {
   const navigate =useNavigate();
-  const {formData,updateFormData,nextStep}=useFormContext();
+  const {formData,updateFormData,nextStep,}=useFormContext();
 
   const submit = (values) => {
     updateFormData("personalInfo",values);

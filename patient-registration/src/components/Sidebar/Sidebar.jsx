@@ -1,13 +1,13 @@
 import React from "react";
 import "./Sidebar.scss";
 import {
-Box,
-Typography,
-Stack,
-Avatar,
-LinearProgress
+    Box,
+    Typography,
+    Stack,
+    Avatar,
+    LinearProgress
 }
-from "@mui/material";
+    from "@mui/material";
 
 import PersonIcon from "@mui/icons-material/Person";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
@@ -17,531 +17,532 @@ import FolderOpenIcon from "@mui/icons-material/FolderOpen";
 import FactCheckOutlinedIcon from "@mui/icons-material/FactCheckOutlined";
 
 import {
-Check,
-AccessTime
+    Check,
+    AccessTime
 }
-from "@mui/icons-material";
+    from "@mui/icons-material";
 
 import {
-useNavigate,
-useLocation
+    useNavigate,
+    useLocation
 }
-from "react-router-dom";
+    from "react-router-dom";
 import { useFormContext } from "../../Context/FormContext";
 
 const progressMap = {
-"/": 10,
-"/additionalinfo": 30,
-"/medicalhistory": 40,
-"/insurance": 60,
-"/healthrecords": 75,
-"/review": 90
+    "/": 10,
+    "/additionalinfo": 30,
+    "/medicalhistory": 40,
+    "/insurance": 60,
+    "/healthrecords": 75,
+    "/review": 90
 };
 
 const progressLabels = {
-"/": "10% Complete",
-"/additionalinfo": "30% Complete",
-"/medicalhistory": "40% Complete",
-"/insurance": "60% Complete",
-"/healthrecords": "75% Complete",
-"/review": "90% Complete"
+    "/": "10% Complete",
+    "/additionalinfo": "30% Complete",
+    "/medicalhistory": "40% Complete",
+    "/insurance": "60% Complete",
+    "/healthrecords": "75% Complete",
+    "/review": "90% Complete"
 };
 
 const menuItems = [
 
-{
-label:"Personal Details",
-path:"/",
-icon:<PersonIcon/>
-},
+    {
+        label: "Personal Details",
+        path: "/",
+        icon: <PersonIcon />
+    },
 
-{
-label:"Additional Information",
-path:"/additionalinfo",
-icon:<FavoriteBorderIcon/>
-},
+    {
+        label: "Additional Information",
+        path: "/additionalinfo",
+        icon: <FavoriteBorderIcon />
+    },
 
-{
-label:"Medical History",
-path:"/medicalhistory",
-icon:<MedicalInformationIcon/>
-},
+    {
+        label: "Medical History",
+        path: "/medicalhistory",
+        icon: <MedicalInformationIcon />
+    },
 
-{
-label:"Insurance Information",
-path:"/insurance",
-icon:<ShieldOutlinedIcon/>
-},
+    {
+        label: "Insurance Information",
+        path: "/insurance",
+        icon: <ShieldOutlinedIcon />
+    },
 
-{
-label:"Health Records",
-path:"/healthrecords",
-icon:<FolderOpenIcon/>
-},
+    {
+        label: "Health Records",
+        path: "/healthrecords",
+        icon: <FolderOpenIcon />
+    },
 
-{
-label:"Review & Complete",
-path:"/review",
-icon:<FactCheckOutlinedIcon/>
-}
+    {
+        label: "Review & Complete",
+        path: "/review",
+        icon: <FactCheckOutlinedIcon />
+    }
 
 ];
 
-function Sidebar(){
+function Sidebar() {
 
-const navigate =
-useNavigate();
+    const navigate =
+        useNavigate();
 
-const location =
-useLocation();
+    const location =
+        useLocation();
 
-const form =
-useFormContext();
+    const form =
+        useFormContext();
 
-const completedSteps =
-form?.completedSteps || {};
+    const completedSteps =
+        form?.completedSteps || {};
+console.log(
+"sidebar completed:",
+completedSteps
+);    const progress =
+        progressMap[
+        location.pathname
+        ] || 10;
+const {
+goToStep
+} = useFormContext();
+    const progressLabel =
+        progressLabels[
+        location.pathname
+        ];
 
-const progress =
-progressMap[
-location.pathname
-] || 10;
+    return (
 
-const progressLabel =
-progressLabels[
-location.pathname
-];
+        <Box
 
-return(
+            sx={{
 
-<Box
+                width: {
+                    xs: "100%",
+                    md: 320
+                },
 
-sx={{
+                minHeight: "100vh",
 
-width:{
-xs:"100%",
-md:320
-},
+                background: "#fff",
 
-minHeight:"100vh",
+                borderRight:
+                    "1px solid #E4E7EC",
 
-background:"#fff",
+                display: "flex",
 
-borderRight:
-"1px solid #E4E7EC",
+                flexDirection:
+                    "column",
 
-display:"flex",
+                justifyContent:
+                    "space-between",
 
-flexDirection:
-"column",
+                p: 4
 
-justifyContent:
-"space-between",
+            }}
 
-p:4
+        >
 
+            <Box>
+
+                <Box
+                    sx={{
+
+                        display: "flex",
+
+                        alignItems: "center"
+                    }}
+
+                    gap={2}
+
+                    mb={5}
+
+
+                >
+
+                    <Box
+                        gap={2}
+                        mb={5}
+                        className="logo-area"
+                        sx={{
+
+
+
+                            borderRadius: 3,
+
+
+                            display: "flex",
+
+                            justifyContent: "center",
+
+                            alignItems: "center",
+
+
+                        }}
+
+                    >
+
+                        <Box
+                            component="img"
+
+                            src="https://img.freepik.com/premium-vector/medical-logo-template_1283348-16945.jpg"
+
+                            alt="logo"
+                            className="logo-icon"
+
+                            sx={{
+
+                                width: 60,
+
+                                height: 60,
+
+                                borderRadius: 2,
+                                objectFit: "contain"
+
+                            }}
+                        />
+
+                        <Box>
+
+                            <Typography
+                                fontWeight={700}
+                                variant="h6"
+                                className="logo-text"
+                            >
+
+                                MediConnect
+
+                            </Typography>
+
+                            <Typography
+                                color="#667085"
+                                fontSize={13}
+                            >
+
+                                Healthcare Ecosystem
+
+                            </Typography>
+
+                        </Box>
+
+                    </Box>
+                </Box>
+
+                <Box className="menu-container">
+
+                    <Stack spacing={2}>
+
+                        {
+
+                            menuItems.map(
+
+                                (item, index) => {
+
+                                    const active =
+                                        location.pathname
+                                        === item.path;
+
+                                    const completed =
+                                        completedSteps[
+                                        item.path
+                                        ];
+
+                                    return (
+
+                                        <Box
+
+                                            key={
+                                                item.path
+                                            }
+
+                                            onClick={() => {
+goToStep(index);
+navigate(item.path);
 }}
+                                            width="262px"
+                                            height="48px"
+                                            padding-left="26px"
+                                            sx={{
 
->
+                                                display: "flex",
 
-<Box>
+                                                alignItems:
+                                                    "center",
 
-<Box
-sx={{
 
-display:"flex",
+                                                gap: 2,
 
-alignItems:"center"
-}}
 
-gap={2}
 
-mb={5}
+                                                borderRadius: 3,
 
+                                                cursor:
+                                                    "pointer",
 
->
+                                                background:
 
-<Box
-gap={2}
-mb={5}
-className="logo-area"
-sx={{
+                                                    active
 
+                                                        ?
 
+                                                        "#E8FCF7"
 
-borderRadius:3,
+                                                        :
 
+                                                        "transparent",
 
-display:"flex",
+                                                "&:hover": {
 
-justifyContent:"center",
+                                                    background:
+                                                        "#F8FAFC"
 
-alignItems:"center",
+                                                }
 
+                                            }}
 
-}}
+                                        >
 
->
+                                            <Box
 
-<Box
-component="img"
+                                                sx={{
 
-src="https://img.freepik.com/premium-vector/medical-logo-template_1283348-16945.jpg"
+                                                    position:
+                                                        "relative"
 
-alt="logo"
-className="logo-icon"
+                                                }}
 
-sx={{
+                                            >
 
-width:60,
+                                                <Avatar
 
-height:60,
+                                                    sx={{
 
-borderRadius:2,
-objectFit:"contain"
+                                                        width: 42,
 
-}}
-/>
+                                                        height: 42,
 
-<Box>
+                                                        borderRadius: 2,
 
-<Typography
-fontWeight={700}
-variant="h6"
-className="logo-text"
->
+                                                        background:
 
-MediConnect
+                                                            completed
 
-</Typography>
+                                                                ?
 
-<Typography
-color="#667085"
-fontSize={13}
->
+                                                                "#D6F6EE"
 
-Healthcare Ecosystem
+                                                                :
 
-</Typography>
+                                                                active
 
-</Box>
+                                                                    ?
 
-</Box>
-</Box>
+                                                                    "#14B89A"
 
-<Box className="menu-container">
+                                                                    :
 
-<Stack spacing={2}>
+                                                                    "#F2F4F7",
 
-{
+                                                        color:
 
-menuItems.map(
+                                                            completed
 
-(item,index)=>{
+                                                                ?
 
-const active =
-location.pathname
-=== item.path;
+                                                                "#14B89A"
 
-const completed =
-completedSteps[
-item.path
-];
+                                                                :
 
-return(
+                                                                active
 
-<Box
+                                                                    ?
 
-key={
-item.path
-}
+                                                                    "#fff"
 
-onClick={()=>
+                                                                    :
 
-navigate(
-item.path
-)
+                                                                    "#667085"
 
-}
-width="262px"
-height="48px"
-padding-left="26px"
-sx={{
+                                                    }}
 
-display:"flex",
+                                                >
 
-alignItems:
-"center",
+                                                    {
 
+                                                        completed
 
-gap:2,
+                                                            ?
 
+                                                            <Check />
 
+                                                            :
 
-borderRadius:3,
+                                                            item.icon
 
-cursor:
-"pointer",
+                                                    }
 
-background:
+                                                </Avatar>
 
-active
+                                                {
 
-?
+                                                    index
 
-"#E8FCF7"
+                                                    !==
 
-:
+                                                    menuItems.length - 1
 
-"transparent",
+                                                    &&
 
-"&:hover":{
+                                                    <Box
 
-background:
-"#F8FAFC"
+                                                        sx={{
 
-}
+                                                            position:
+                                                                "absolute",
 
-}}
+                                                            left: "50%",
 
->
+                                                            top: 46,
 
-<Box
+                                                            width: 2,
 
-sx={{
+                                                            height: 30,
 
-position:
-"relative"
+                                                            background:
+                                                                "#EAECF0"
 
-}}
+                                                        }}
 
->
+                                                    />
 
-<Avatar
+                                                }
 
-sx={{
+                                            </Box>
 
-width:42,
+                                            <Typography
 
-height:42,
+                                                fontWeight={
 
-borderRadius:2,
+                                                    active
 
-background:
+                                                        ?
 
-completed
+                                                        700
 
-?
+                                                        :
 
-"#D6F6EE"
+                                                        500
 
-:
+                                                }
 
-active
+                                            >
 
-?
+                                                {item.label}
 
-"#14B89A"
+                                            </Typography>
 
-:
+                                        </Box>
 
-"#F2F4F7",
+                                    );
 
-color:
+                                }
 
-completed
+                            )
 
-?
+                        }
 
-"#14B89A"
+                    </Stack>
 
-:
+                </Box>
 
-active
+            </Box>
 
-?
+            <Box
 
-"#fff"
+                sx={{
 
-:
+                    background:
+                        "#F9FAFB",
 
-"#667085"
+                    padding: 2,
 
-}}
+                    borderRadius: 4
 
->
+                }}
 
-{
+            >
 
-completed
+                <Typography
+                    fontWeight={700}
+                    mb={1}
+                >
 
-?
+                    Profile Progress
 
-<Check/>
+                </Typography>
 
-:
+                <Typography
+                    fontSize={14}
+                    mb={2}
+                >
 
-item.icon
+                    {progressLabel}
 
-}
+                </Typography>
 
-</Avatar>
+                <LinearProgress
 
-{
+                    variant="determinate"
 
-index
+                    value={progress}
 
-!==
+                    sx={{
 
-menuItems.length-1
+                        height: 10,
 
-&&
+                        borderRadius: 10
 
-<Box
+                    }}
 
-sx={{
+                />
 
-position:
-"absolute",
+                <Box
 
-left:"50%",
+                    display="flex"
 
-top:46,
+                    alignItems="center"
 
-width:2,
+                    gap={1}
 
-height:30,
+                    mt={2}
 
-background:
-"#EAECF0"
+                >
 
-}}
 
-/>
 
-}
+                    <Typography
+                        fontSize={13}
+                        className="progress-time"
+                    >
+                        <AccessTime
+                            fontSize="small"
+                        />
+                        Estimated Time:
+                        2–3 Minutes
 
-</Box>
+                    </Typography>
 
-<Typography
+                </Box>
 
-fontWeight={
+            </Box>
 
-active
+        </Box>
 
-?
-
-700
-
-:
-
-500
-
-}
-
->
-
-{item.label}
-
-</Typography>
-
-</Box>
-
-);
-
-}
-
-)
-
-}
-
-</Stack>
-
-</Box>
-
-</Box>
-
-<Box
-
-sx={{
-
-background:
-"#F9FAFB",
-
-padding:2,
-
-borderRadius:4
-
-}}
-
->
-
-<Typography
-fontWeight={700}
-mb={1}
->
-
-Profile Progress
-
-</Typography>
-
-<Typography
-fontSize={14}
-mb={2}
->
-
-{progressLabel}
-
-</Typography>
-
-<LinearProgress
-
-variant="determinate"
-
-value={progress}
-
-sx={{
-
-height:10,
-
-borderRadius:10
-
-}}
-
-/>
-
-<Box
-
-display="flex"
-
-alignItems="center"
-
-gap={1}
-
-mt={2}
-
->
-
-
-
-<Typography
-fontSize={13}
-className="progress-time"
->
-<AccessTime
-fontSize="small"
-/>
-Estimated Time:
-2–3 Minutes
-
-</Typography>
-
-</Box>
-
-</Box>
-
-</Box>
-
-);
+    );
 
 }
 

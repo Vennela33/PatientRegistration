@@ -26,7 +26,7 @@ const providers = [
 
 function Insurance() {
   const navigate = useNavigate();
-  const { formData, updateFormData, nextStep, prevStep } = useFormContext();
+  const { formData, updateFormData, nextStep, prevStep, } = useFormContext();
   const [files,setFiles] = useState(
     formData?.insurance?.documents || []
   );
