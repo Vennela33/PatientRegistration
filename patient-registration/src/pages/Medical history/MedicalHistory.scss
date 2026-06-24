@@ -1,0 +1,146 @@
+/* PAGE */
+.medical-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f6f7f9;
+}
+
+/* RIGHT CONTENT */
+.medical-content {
+  flex: 1;
+  padding: 32px 40px;
+  background: #f6f7f9 !important;
+}
+
+/* HEADER */
+.medical-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 32px;
+}
+
+.title {
+  font-size: 28px !important;
+  font-weight: 700 !important;
+  color: #222;
+}
+
+.subtitle {
+  width: 380px;
+  font-size: 14px !important;
+  color: #7b7b7b;
+  margin-top: 6px !important;
+}
+
+/* SUPPORT */
+.medicalsupport {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.medicalsupport svg {
+  font-size: 24px;
+  color: #707070;
+}
+
+.label {
+  font-size: 12px !important;
+  color: #555;
+}
+
+.link {
+  color: #096b58 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* FORM */
+.form-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* INPUT */
+.medical-input-field {
+  width: 100% !important;
+}
+
+.medical-input-field .MuiOutlinedInput-root {
+  background: white;
+  border-radius: 10px;
+  align-items: flex-start;
+  padding: 12px;
+}
+
+.medical-input-field textarea {
+  min-height: 110px !important;
+}
+
+.medical-input-field label {
+  color: #666;
+}
+
+/* CHARACTER COUNT */
+.MuiFormHelperText-root {
+  text-align: right;
+  color: #9a9a9a;
+}
+
+/* BUTTON AREA */
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 30px;
+}
+
+.buttons > div {
+  display: flex;
+  gap: 14px;
+}
+
+.buttons button:first-child {
+  min-width: 120px;
+  height: 46px;
+  border-radius: 10px;
+  background: #eef6f5;
+  color: #096b58;
+}
+
+.next {
+  background: #096b58 !important;
+  height: 46px;
+  border-radius: 10px !important;
+  padding: 0 28px !important;
+}
+
+.next:hover {
+  background: #085b4c !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .medical-header {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .subtitle {
+    width: 100%;
+  }
+
+  .buttons {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .buttons > div {
+    justify-content: space-between;
+  }
+}

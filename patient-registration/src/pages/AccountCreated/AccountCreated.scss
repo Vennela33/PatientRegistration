@@ -1,0 +1,90 @@
+.success-page {
+  min-height: 100vh;
+
+  display: flex;
+flex-direction: column;
+  align-items: center;
+
+  justify-content: center;
+
+  background: #f5f7fa;
+
+  padding: 24px;
+}
+.header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0px;
+  margin-left: -400px;
+}
+.logo-text {
+  font-size: 20px !important;
+  font-weight: 200 !important;
+  color: #1f6743;
+}
+.subtext{
+    font-size: 14px !important;
+    color: #277661;
+}
+.success-card {
+  max-width: 600px;
+
+  width: 100%;
+
+  padding: 48px !important;
+
+  border-radius: 20px !important;
+
+  text-align: center;
+
+  box-shadow: none !important;
+
+  border: 1px solid #e5e7eb;
+
+  h4 {
+    margin-bottom: 14px;
+  }
+
+  p {
+    color: #6b7280;
+    margin-bottom: 28px;
+  }
+}
+
+.id-box {
+  width: fit-content;
+
+  margin: 24px auto;
+
+  padding: 18px 28px;
+
+  background: #eef6f5;
+
+  color: #007f6e;
+
+  font-size: 22px;
+
+  font-weight: 700;
+
+  border-radius: 10px;
+
+  border: 1px solid #d1fae5;
+}
+
+.success-card button {
+  background: #005f52;
+
+  padding: 14px 32px;
+
+  border-radius: 8px;
+
+  text-transform: none;
+
+  font-weight: 600;
+
+  &:hover {
+    background: #007f6e;
+  }
+}
