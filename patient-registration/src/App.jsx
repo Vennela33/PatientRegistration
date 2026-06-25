@@ -19,7 +19,6 @@ return (
       <Route path="/insurance" element={<Insurance/>}/>
       <Route path="/healthrecords" element={<HealthRecords/>}/>
       <Route path="/review" element={<Review/>}/>
-      
       </Route>
       <Route path="/accountcreated" element={<AccountCreated/>}/>
     </Routes>

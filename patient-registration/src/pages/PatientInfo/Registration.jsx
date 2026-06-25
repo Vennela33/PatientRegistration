@@ -21,32 +21,6 @@ const blood = [
   "O-", "A-", "B-", "AB-"
 ];
 
-const states = [
-  "Andhra Pradesh",
-  "Telangana",
-  "Karnataka",
-  "Tamil Nadu",
-  "Kerala",
-  "Maharashtra",
-  "Madhya Pradesh",
-  'Assam',
-  "Arunachal Pradesh",
-  "Bihar",
-  "Chhattishgarh",
-  "Jharakhand",
-  "Odisha",
-  "West Bengal",
-  "Dehli",
-  "GOA",
-  "Gujarat",
-  "Rajasthan",
-  "Punjab",
-  "Uttar Pradesh",
-  "Uttarakhand",
-  "Haryana",
-  "Himachal Pradesh"
-];
-
 function PersonalInfo() {
   const navigate =useNavigate();
   const {formData,updateFormData,nextStep,}=useFormContext();
@@ -58,7 +32,7 @@ function PersonalInfo() {
   };
 
   return (
-    <Box className="personal-page">
+    <div className="personal-page">
       <Box className="personal-header">
         <Box>
           <Typography className="title">Personal Information</Typography>
@@ -114,11 +88,14 @@ function PersonalInfo() {
                     touched.fullName &&
                     errors.fullName
                   }
-                  InputProps={{
-                    startAdornment:
+                  slotProps={{
+                    input:{
+                    startAdornment:(
                       <InputAdornment position="start">
-                        <FiUser />
+                        <FiUser size={18}/>
                       </InputAdornment>
+                    ),
+                  },
                   }}
                 />
               </Box>
@@ -138,17 +115,20 @@ function PersonalInfo() {
                         helperText={
                         touched.dateOfBirth &&errors.dateOfBirth
                         }
-                  InputProps={{
-                    startAdornment:
+                  slotProps={{
+                    input:{
+                    startAdornment:(
                       <InputAdornment position="start">
                         <FiCalendar />
                       </InputAdornment>
+                    ),
+                  },
                   }}
                 />
               </Box>
 
               <Box sx={{ display: "flex", flexDirection: "column" }}>
-                <InputLabel required>Phone Number</InputLabel>
+                <InputLabel >Phone Number</InputLabel>
                 <TextField
                   fullWidth
                   name="phone"
@@ -162,15 +142,17 @@ function PersonalInfo() {
                         touched.phone &&
                         errors.phone
                         }
-                  InputProps={{
-                    startAdornment:
+                  slotProps={{
+                    input:{
+                    startAdornment:(
                       <InputAdornment position="start">
                         <FiPhone />
                       </InputAdornment>
+                    ),
+                  },
                   }}
                 />
               </Box>
-
 
               <Box sx={{ display: "flex", flexDirection: "column" }}>
                 <InputLabel >Email</InputLabel>
@@ -188,11 +170,14 @@ function PersonalInfo() {
                         touched.email &&
                         errors.email
                         }
-                  InputProps={{
-                    startAdornment:
+                  slotProps={{
+                    input:{
+                    startAdornment:(
                       <InputAdornment position="start">
                         <FiMail />
                       </InputAdornment>
+                    ),
+                  },
                   }}
                 />
               </Box>
@@ -213,11 +198,14 @@ function PersonalInfo() {
                         touched.gender &&
                         errors.gender
                         }
-                  InputProps={{
-                    startAdornment:
+                  slotProps={{
+                    input:{
+                    startAdornment:(
                       <InputAdornment position="start">
                         <FiUser />
                       </InputAdornment>
+                    ),
+                  },
                   }}
                 >
                   {
@@ -246,11 +234,14 @@ function PersonalInfo() {
                         touched.bloodGroup &&
                         errors.bloodGroup
                         }
-                  InputProps={{
-                    startAdornment:
+                  slotProps={{
+                    input:{
+                    startAdornment:(
                       <InputAdornment position="start">
                         <FiDroplet />
                       </InputAdornment>
+                    ),
+                  },
                   }}
                 >
                   {
@@ -313,10 +304,9 @@ function PersonalInfo() {
                             <MenuItem key={city} value={city}>{city}</MenuItem>
                             ))
                             }
+                            
                         </TextField>
-                    </Box>
-
-              
+                    </Box>              
             </Box>
             <Box className="required">* These fields are required</Box>
             <Box className="actions">
@@ -331,7 +321,7 @@ function PersonalInfo() {
           </Form>
         )}
       </Formik>
-    </Box>
+    </div>
   );
 }
 

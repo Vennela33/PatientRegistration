@@ -57,7 +57,8 @@ export const steps = [
 export function FormProvider({ children }) {
   const [formData, setFormData] = useState(initialState);
   const [currentStep, setCurrentStep] = useState(0); // Default to Step 6 (Review) for layout inspection
-const [completedSteps, setCompletedSteps] = useState({});
+  const [completedSteps, setCompletedSteps] = useState({});
+
   const updateFormData = useCallback((section, data) => {
     setFormData((prev) => ({
       ...prev,[section]: { ...prev[section], ...data },

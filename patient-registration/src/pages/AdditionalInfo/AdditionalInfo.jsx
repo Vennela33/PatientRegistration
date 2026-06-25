@@ -198,6 +198,7 @@ function AdditionalInfo() {
                 <Grid item xs={12} md={6} className="add-input-group">
                   <InputLabel className="add-input-label">Blood Pressure</InputLabel>
                   <TextField
+                  placeholder="Enter Blood Pressure (If Known), e.g. 120/80"
                     className="add-input-field"
                     fullWidth
                     name="bloodPressure"
@@ -205,6 +206,15 @@ function AdditionalInfo() {
                     onChange={handleChange}
                     error={touched.bloodPressure && Boolean(errors.bloodPressure)}
                     helperText={touched.bloodPressure && errors.bloodPressure}
+                    slotProps={{
+                        input: {
+                          endAdornment: (
+                            <InputAdornment position="end">
+                              <Typography variant="body2">mmHg</Typography>
+                            </InputAdornment>
+                          ),
+                        },
+                      }}
                   />
                 </Grid>
 
@@ -218,6 +228,15 @@ function AdditionalInfo() {
                     onChange={handleChange}
                     error={touched.bloodSugar && Boolean(errors.bloodSugar)}
                     helperText={touched.bloodSugar && errors.bloodSugar}
+                    slotProps={{
+                        input: {
+                          endAdornment: (
+                            <InputAdornment position="end">
+                              <Typography variant="body2">mg/dl</Typography>
+                            </InputAdornment>
+                          ),
+                        },
+                      }}
                   />
                 </Grid>
 
@@ -344,7 +363,6 @@ function AdditionalInfo() {
                     }}
                   />
                 </Grid>
-
               </Grid>
 
               <Box display="flex" justifyContent="space-between" mt={3} className="additional-actions">

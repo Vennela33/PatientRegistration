@@ -129,7 +129,6 @@ function Sidebar() {
                 <Box className="menu-container">
                     <Stack spacing={2}>
                         {
-
                             menuItems.map((item, index) => {
                                     const active =location.pathname=== item.path;
                                     const completed =completedSteps[item.path];

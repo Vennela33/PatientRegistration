@@ -160,12 +160,22 @@ function Insurance() {
                   </Box>
                 </Box>
                 <Box className="buttons">
+                  <Button
+                    onClick={() => {
+                      nextStep();
+                      navigate("/review");
+                      }}
+                  >
+                    Skip for now
+                </Button>
+                <Box>
                   <Button onClick={() =>navigate("/medicalhistory")}>
                     Go Back
                   </Button>
                   <Button type="submit"variant="contained">
                     Upload Health Records
                   </Button>
+                </Box>
                 </Box>
               </Box>
             </Form>

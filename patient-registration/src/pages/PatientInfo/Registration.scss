@@ -1,11 +1,13 @@
 .personal-page{
 display:flex;
-margin-left: 96px;
+margin-left: 106px;
+width:1100px;
 flex-direction:column;
 }
 
 .personal-header{
 display:flex;
+
 justify-content:space-between;
 margin-bottom:40px;
 }
@@ -51,6 +53,11 @@ border-color:#007f6e!important;
 &.Mui-focused fieldset{
 border-color:#007f6e!important;
 }
+}
+
+.MuiInputAdornment-root {
+  color: #667085 !important;
+  display: flex !important;
 }
 
 .required{

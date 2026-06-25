@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import {
+import {Grid,
     Box,
     Paper,
     Typography,
@@ -62,10 +62,11 @@ function MedicalHistory() {
                         touched
                     }) => (
                         <Form>
-                            <Box className="form-wrapper">
+                            <Grid container spacing={4}>
+                            <Grid size={{xs:12}} >
                                 <InputLabel>Allergies</InputLabel>
                                 <TextField
-                                    className="medical-input-field"
+        
                                     multiline
                                     rows={2}
                                     fullWidth
@@ -82,13 +83,14 @@ function MedicalHistory() {
                                         errors.allergies
                                     }
                                 />
-
+                                </Grid>
+                                <Grid size={{xs:12}}>
                                 <InputLabel>Current Medications</InputLabel>
                                 <TextField
-                                    className="medical-input-field"
                                     multiline
                                     rows={2}
                                     fullWidth
+                                   
                                     name="currentMedications"
                                     value={values.currentMedications}
                                     onChange={handleChange}
@@ -96,10 +98,10 @@ function MedicalHistory() {
                                         `${values.currentMedications.length}/500`
                                     }
                                 />
-
+                                </Grid>
+                <Grid size={{ xs: 12 }}>
                                 <InputLabel>Existing Conditions</InputLabel>
                                 <TextField
-                                    className="medicalinput-field"
                                     multiline
                                     rows={2}
                                     fullWidth
@@ -107,10 +109,11 @@ function MedicalHistory() {
                                     value={values.existingConditions}
                                     onChange={handleChange}
                                 />
+                                </Grid>
+                                                <Grid size={{ xs: 12 }}>
 
                                 <InputLabel>Previous Surgeries</InputLabel>
                                 <TextField
-                                    className="medical-input-field"
                                     multiline
                                     rows={2}
                                     fullWidth
@@ -121,7 +124,7 @@ function MedicalHistory() {
                                         `${values.pastSurgeries.length}/500`
                                     }
                                 />
-
+                                </Grid>
                                 <Box className="buttons">
                                     <Button
                                         onClick={() => {
@@ -145,7 +148,7 @@ function MedicalHistory() {
                                         </Button>
                                     </Box>
                                 </Box>
-                            </Box>
+                            </Grid>
                         </Form>
                     )}
                 </Formik>

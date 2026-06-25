@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import {Box,Paper,Typography,Button,TextField,IconButton,InputAdornment,Stack} from "@mui/material";
+import {Box,Paper,Grid,Typography,Button,TextField,IconButton,InputAdornment,Stack} from "@mui/material";
 import {Formik,Form} from "formik";
 import {
     FiHeadphones,
@@ -159,6 +159,7 @@ function Review() {
                                             errors.password
                                         }
                                         InputProps={{
+                                            
                                             endAdornment:
                                                 <InputAdornment position="end">
                                                     <IconButton onClick={() => setShow(!show)}>
@@ -210,37 +211,56 @@ function Review() {
                                         sx={{width: `${score * 25}%`}}
                                     />
                                 </Box>
-                                <Typography>
-                                    {
-                                        score <= 2
-                                            ?"Weak"
-                                            :score === 3
-                                                ? "Medium"
-                                                :"Strong"
-                                    }
-                                </Typography>
+                                <Grid size={12}>
+                      <Typography fontWeight={600} sx={{ mb: 1 }}>
+                        Should Contain:
+                      </Typography>
 
-                                <Box className="rules">
-                                    {   
-                                        [
-                                            checks.length,
-                                            checks.lower,
-                                            checks.upper,
-                                            checks.num
-                                        ]
-                                            .map((ok, i) => (
-                                                <Box key={i}>
-                                                    <FiCheckCircle
-                                                        color={ok
-                                                                ?"#007f6e"
-                                                                : "#d1d5db"
-                                                        }
-                                                    />
-                                                </Box>
-                                            ))
-                                    }
+                      {[
+                        {
+                          label: "At least 8 Characters",
+                          valid: checks.length,
+                        },
+                        {
+                          label: "At least one small letter",
+                          valid: checks.lower,
+                        },
+                        {
+                          label: "At least one capital letter",
+                          valid: checks.upper,
+                        },
+                        {
+                          label: "At least one number or symbol",
+                          valid: checks.num,
+                        },
+                      ].map((rule) => (
+                        <Box
+                          key={rule.label}
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 1,
+                            mb: 1,
+                          }}
+                        >
+                          <FiCheckCircle
+                            size={16}
+                            color={rule.valid ? "#0F766E" : "#D1D5DB"}
+                          />
 
-                                </Box>
+                          <Typography
+                            variant="body2"
+                            sx={{
+                              color: rule.valid ? "#0F766E" : "#6B7280",
+                              fontWeight: rule.valid ? 500 : 400,
+                            }}
+                          >
+                            {rule.label}
+                          </Typography>
+                        </Box>
+                      ))}
+                    </Grid>
+
 
                                 <Box className="footer">
                                     <Button onClick={()=>{prevStep(),navigate("/healthrecords")}}>Go Back</Button>
