@@ -68,7 +68,7 @@ function MedicalHistory() {
                                 <TextField
         
                                     multiline
-                                    rows={2}
+                                    rows={4}
                                     fullWidth
                                     name="allergies"
                                     placeholder="List allergies"
@@ -88,7 +88,7 @@ function MedicalHistory() {
                                 <InputLabel>Current Medications</InputLabel>
                                 <TextField
                                     multiline
-                                    rows={2}
+                                    rows={4}
                                     fullWidth
                                    
                                     name="currentMedications"
@@ -103,7 +103,7 @@ function MedicalHistory() {
                                 <InputLabel>Existing Conditions</InputLabel>
                                 <TextField
                                     multiline
-                                    rows={2}
+                                    rows={4}
                                     fullWidth
                                     name="existingConditions"
                                     value={values.existingConditions}
@@ -115,7 +115,7 @@ function MedicalHistory() {
                                 <InputLabel>Previous Surgeries</InputLabel>
                                 <TextField
                                     multiline
-                                    rows={2}
+                                    rows={4}
                                     fullWidth
                                     name="pastSurgeries"
                                     value={values.pastSurgeries}
