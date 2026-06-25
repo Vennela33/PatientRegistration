@@ -1,6 +1,7 @@
 import React from "react";
 import {Box,Typography,Paper,TextField,Button,MenuItem,InputLabel,InputAdornment}from "@mui/material";
 import {Formik,Form}from "formik";
+import { stateCities } from "../../data/statesCities";
 import {useNavigate}from "react-router-dom";
 import {FiUser,FiPhone,FiMail,FiCalendar,FiDroplet,FiMapPin,FiHeadphones}from "react-icons/fi";
 import { useFormContext } from "../../Context/FormContext";
@@ -8,6 +9,7 @@ import { personalInfoSchema }from "../../validation/patientValidation";
 import "./Registration.scss";
 
 const genders = [
+  "select your gender",
   "Male",
   "Female",
   "Non-binary",
@@ -15,7 +17,7 @@ const genders = [
 ];
 
 const blood = [
-  "O+", "A+", "B+", "AB+",
+  "select your blood group","O+", "A+", "B+", "AB+",
   "O-", "A-", "B-", "AB-"
 ];
 
@@ -25,7 +27,24 @@ const states = [
   "Karnataka",
   "Tamil Nadu",
   "Kerala",
-  "Maharashtra"
+  "Maharashtra",
+  "Madhya Pradesh",
+  'Assam',
+  "Arunachal Pradesh",
+  "Bihar",
+  "Chhattishgarh",
+  "Jharakhand",
+  "Odisha",
+  "West Bengal",
+  "Dehli",
+  "GOA",
+  "Gujarat",
+  "Rajasthan",
+  "Punjab",
+  "Uttar Pradesh",
+  "Uttarakhand",
+  "Haryana",
+  "Himachal Pradesh"
 ];
 
 function PersonalInfo() {
@@ -71,6 +90,7 @@ function PersonalInfo() {
       >
         {({
           values,
+          setFieldValue,
           handleChange,
           errors,
           touched,
@@ -81,6 +101,7 @@ function PersonalInfo() {
               <Box sx={{ display: "flex", flexDirection: "column" }}>
                 <InputLabel required>Full Name</InputLabel>
                 <TextField
+                placeholder="Enter your full name"
                   fullWidth
                   name="fullName"
                   value={values.fullName}
@@ -110,6 +131,13 @@ function PersonalInfo() {
                   InputLabelProps={{shrink: true}}
                   value={values.dateOfBirth}
                   onChange={handleChange}
+                  error={
+                            touched.dateOfBirth &&
+                            Boolean(errors.dateOfBirth)
+                        }
+                        helperText={
+                        touched.dateOfBirth &&errors.dateOfBirth
+                        }
                   InputProps={{
                     startAdornment:
                       <InputAdornment position="start">
@@ -126,6 +154,14 @@ function PersonalInfo() {
                   name="phone"
                   value={values.phone}
                   onChange={handleChange}
+                  error={
+                            touched.phone &&
+                            Boolean(errors.phone)
+                        }
+                        helperText={
+                        touched.phone &&
+                        errors.phone
+                        }
                   InputProps={{
                     startAdornment:
                       <InputAdornment position="start">
@@ -137,12 +173,21 @@ function PersonalInfo() {
 
 
               <Box sx={{ display: "flex", flexDirection: "column" }}>
-                <InputLabel required>Email</InputLabel>
+                <InputLabel >Email</InputLabel>
                 <TextField
+                placeholder="Enter your email(optional)"
                   fullWidth
                   name="email"
                   value={values.email}
                   onChange={handleChange}
+                  error={
+                          touched.email &&
+                          Boolean(errors.email)
+                        }
+                        helperText={
+                        touched.email &&
+                        errors.email
+                        }
                   InputProps={{
                     startAdornment:
                       <InputAdornment position="start">
@@ -160,6 +205,14 @@ function PersonalInfo() {
                   name="gender"
                   value={values.gender}
                   onChange={handleChange}
+                  error={
+                            touched.gender &&
+                            Boolean(errors.gender)
+                        }
+                        helperText={
+                        touched.gender &&
+                        errors.gender
+                        }
                   InputProps={{
                     startAdornment:
                       <InputAdornment position="start">
@@ -179,11 +232,20 @@ function PersonalInfo() {
               <Box sx={{ display: "flex", flexDirection: "column" }}>
                 <InputLabel required>Blood Group</InputLabel>
                 <TextField
+                placeholder="select your blood group"
                   select
                   fullWidth
                   name="bloodGroup"
                   value={values.bloodGroup}
                   onChange={handleChange}
+                  error={
+                            touched.bloodGroup &&
+                            Boolean(errors.bloodGroup)
+                        }
+                        helperText={
+                        touched.bloodGroup &&
+                        errors.bloodGroup
+                        }
                   InputProps={{
                     startAdornment:
                       <InputAdornment position="start">
@@ -202,41 +264,59 @@ function PersonalInfo() {
               <Box sx={{ display: "flex", flexDirection: "column" }}>
                 <InputLabel required>State</InputLabel>
                 <TextField
-                  select
-                  fullWidth
-                  name="state"
-                  value={values.state}
-                  onChange={handleChange}
-                  InputProps={{
-                    startAdornment:
-                      <InputAdornment position="start">
-                        <FiMapPin />
-                      </InputAdornment>
-                  }}
-                >
-                  {
-                    states.map((item) => (
-                        <MenuItem key={item}value={item}>{item}</MenuItem>
-                      ))
-                  }
-                </TextField>
-              </Box>
-
+                        className="input-field"
+                        select
+                        fullWidth
+                        name="state"
+                        value={values.state}
+                        onChange={(e)=>{
+                            handleChange(e);
+                            setFieldValue("city","");
+                        }}
+                        error={
+                            touched.state &&
+                            Boolean(errors.state)
+                        }
+                        helperText={
+                        touched.state &&
+                        errors.state
+                        }>
+                            <MenuItem value="select your state">select your state</MenuItem>
+                            {
+                            Object.keys(stateCities).map((state)=>(
+                            <MenuItem key={state} value={state}>{state}</MenuItem>
+                            ))
+                            }
+                        </TextField>
+                    </Box>
               <Box sx={{ display: "flex", flexDirection: "column" }}>
-                <InputLabel required>Current City</InputLabel>
-                <TextField
-                  fullWidth
-                  name="city"
-                  value={values.city}
-                  onChange={handleChange}
-                  InputProps={{
-                    startAdornment:
-                      <InputAdornment position="start">
-                        <FiMapPin />
-                      </InputAdornment>
-                  }}
-                />
-              </Box>
+                        <InputLabel required className="input-title">Current City</InputLabel>
+                        <TextField
+                        className="input-field"
+                        select
+                        fullWidth
+                        name="city"
+                        disabled={!values.state}
+                        value={values.city}
+                        onChange={handleChange}
+                        error={
+                            touched.city &&
+                            Boolean(errors.city)
+                        }
+                        helperText={
+                            touched.city &&
+                            errors.city
+                        }>
+                            <MenuItem value="select your current city">select your current city</MenuItem>
+                            {
+                            (stateCities[values.state] || []).map((city)=>(
+                            <MenuItem key={city} value={city}>{city}</MenuItem>
+                            ))
+                            }
+                        </TextField>
+                    </Box>
+
+              
             </Box>
             <Box className="required">* These fields are required</Box>
             <Box className="actions">

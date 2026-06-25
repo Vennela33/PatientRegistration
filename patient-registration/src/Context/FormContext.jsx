@@ -6,16 +6,18 @@ const initialState = {
   personalInfo: {
     fullName: "",
     dateOfBirth: "",
-    gender: "",
-    bloodGroup: "",
+    gender: "select your gender",
+    bloodGroup: "select your blood group",
     phone: "",
     email: "",
-    state: "",
-    city: "",
+    state: "select your state",
+    city: "select your current city",
   },
   additionalInfo: {
     height: "",
+    heightUnit:"cm",
     weight: "",
+    weightUnit:"kg",
     bloodPressure: "",
     bloodSugar: "",
     physicalActivityLevel: "",
@@ -58,8 +60,7 @@ export function FormProvider({ children }) {
 const [completedSteps, setCompletedSteps] = useState({});
   const updateFormData = useCallback((section, data) => {
     setFormData((prev) => ({
-      ...prev,
-      [section]: { ...prev[section], ...data },
+      ...prev,[section]: { ...prev[section], ...data },
     }));
   }, []);
 

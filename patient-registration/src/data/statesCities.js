@@ -1,5 +1,5 @@
 export const stateCities = {
-
+  
   AndhraPradesh: [
     "Visakhapatnam",
     "Vijayawada",
